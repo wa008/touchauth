@@ -1,0 +1,43 @@
+{
+  "name": "touchauth",
+  "version": "0.1.0",
+  "description": "Human-like touch/click/swipe generation and bot-detection scoring. Built so LLM-driven browser agents can pass interaction-based risk controls.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./humanizer": "./src/humanizer.js",
+    "./detector": "./src/detector.js",
+    "./puppeteer": "./src/puppeteer.js"
+  },
+  "files": [
+    "src",
+    "demo",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "verify": "node test/verify.js",
+    "demo": "npx http-server demo -p 8080 -c-1"
+  },
+  "keywords": [
+    "bot-detection",
+    "humanizer",
+    "touch-simulation",
+    "swipe",
+    "risk-score",
+    "llm-agent",
+    "puppeteer",
+    "playwright",
+    "anti-bot"
+  ],
+  "author": "wa008",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wa008/touchauth.git"
+  },
+  "devDependencies": {
+    "puppeteer": "^23.11.1"
+  }
+}
