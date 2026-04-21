@@ -37,6 +37,9 @@
     "type": "git",
     "url": "git+https://github.com/wa008/touchauth.git"
   },
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
     "puppeteer": "^23.11.1"
   }

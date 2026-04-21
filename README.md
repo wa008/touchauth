@@ -64,17 +64,14 @@ npm install
 RUNS=20 node test/verify.js
 ```
 
-Expected output (per gesture):
+Expected output:
 
 ```
-#01 swipe score=100 [低风险 - 可能是真人] 未发现可疑特征
+#01 swipe score=100
+#02 tap   score=100
 ...
 runs=100 avg=100.0 min=95 max=100
 ```
-
-(The label/details text above is read verbatim from humanoid-js.pages.dev,
-which ships in Simplified Chinese — 低风险 = "low risk", 可能是真人 =
-"likely human", 未发现可疑特征 = "no suspicious features".)
 
 Measured on this machine, Chromium headless, iPhone-emulated viewport:
 

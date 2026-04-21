@@ -65,16 +65,13 @@ async function main() {
 
     // Let the page finish its end-handler then read the score.
     await new Promise((r) => setTimeout(r, 250));
-    const result = await page.evaluate(() => ({
-      score: Number(document.getElementById('risk-score').textContent),
-      level: document.getElementById('risk-level').textContent,
-      details: document.getElementById('risk-details').textContent,
-    }));
-    rows.push({ idx: i + 1, kind: isTap ? 'tap  ' : 'swipe', ...result });
+    const score = await page.evaluate(() =>
+      Number(document.getElementById('risk-score').textContent)
+    );
+    rows.push({ idx: i + 1, kind: isTap ? 'tap' : 'swipe', score });
     console.log(
       `#${String(i + 1).padStart(2, '0')} ${isTap ? 'tap  ' : 'swipe'} ` +
-      `score=${String(result.score).padStart(3)} [${result.level}] ` +
-      `${result.details}`
+      `score=${String(score).padStart(3)}`
     );
   }
 
@@ -84,19 +81,6 @@ async function main() {
   const max = Math.max(...scores);
   console.log('---');
   console.log(`runs=${RUNS} avg=${avg.toFixed(1)} min=${min} max=${max}`);
-  const penaltyCounts = {};
-  for (const r of rows) {
-    if (r.score >= 100) continue;
-    for (const d of r.details.split(',').map((s) => s.trim()).filter(Boolean)) {
-      penaltyCounts[d] = (penaltyCounts[d] || 0) + 1;
-    }
-  }
-  if (Object.keys(penaltyCounts).length) {
-    console.log('penalties:');
-    for (const [k, v] of Object.entries(penaltyCounts).sort((a, b) => b[1] - a[1])) {
-      console.log(`  ${k}: ${v}`);
-    }
-  }
 
   await browser.close();
   if (avg < 70) process.exit(1);
