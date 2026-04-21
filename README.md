@@ -15,9 +15,20 @@ without hidden state.
   (`Input.dispatchTouchEvent`) so the resulting events are `isTrusted=true`
   with real `force` / `radiusX` / `radiusY`.
 
+## Scope
+
+Built for LLM browser agents, interaction-risk testing, and red-teaming your
+own detectors. The detector and humanizer are both open so you can benchmark
+one against the other and see exactly which signals move the score. Respect
+the ToS of any site you automate against.
+
 ## Install
 
+Not yet published to npm — clone and install from source:
+
 ```bash
+git clone https://github.com/wa008/touchauth
+cd touchauth
 npm install
 ```
 
@@ -60,6 +71,10 @@ Expected output (per gesture):
 ...
 runs=100 avg=100.0 min=95 max=100
 ```
+
+(The label/details text above is read verbatim from humanoid-js.pages.dev,
+which ships in Simplified Chinese — 低风险 = "low risk", 可能是真人 =
+"likely human", 未发现可疑特征 = "no suspicious features".)
 
 Measured on this machine, Chromium headless, iPhone-emulated viewport:
 
